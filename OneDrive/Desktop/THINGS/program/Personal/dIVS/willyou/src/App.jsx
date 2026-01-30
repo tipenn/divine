@@ -3,16 +3,20 @@ import React, { useState } from "react";
 function ProposalCard() {
   const [answered, setAnswered] = useState(false);
   const [noPosition, setNoPosition] = useState({ x: 0, y: 0 });
+  const [noScale, setNoScale] = useState(1);
 
   const moveNoButton = () => {
-  const maxX = 150; // Maximum horizontal movement
-  const maxY = 150; // Maximum vertical movement
-  
-  const randomX = Math.floor(Math.random() * (maxX * 2)) - maxX;
-  const randomY = Math.floor(Math.random() * (maxY * 2)) - maxY;
-  
-  setNoPosition({ x: randomX, y: randomY });
-};
+    const maxX = 150;
+    const maxY = 150;
+    
+    const randomX = Math.floor(Math.random() * (maxX * 2)) - maxX;
+    const randomY = Math.floor(Math.random() * (maxY * 2)) - maxY;
+    
+    setNoPosition({ x: randomX, y: randomY });
+    
+    // Keep shrinking - no minimum limit
+    setNoScale(prevScale => prevScale * 0.7); // Shrinks to 70% each time
+  };
 
   const handleYes = () => {
     setAnswered(true);
@@ -62,43 +66,41 @@ function ProposalCard() {
           <span className="font-semibold text-rose-500"> privilege</span>, and I don't take that lightly. You've become someone truly special to me.
         </p>
 
-
         <div className="text-2xl font-bold text-pink-600 mb-6">
           Will you be my girlfriend? 💖
         </div>
 
-        {/* Buttons */}
-       {/* Buttons Container */}
-<div className="flex justify-center gap-4 mb-4">
-  
-  {/* YES */}
-  <button 
-    onClick={handleYes}
-    className="bg-pink-400 hover:bg-pink-500 active:bg-pink-600 text-white font-semibold px-8 py-3 rounded-xl transition duration-200 shadow-lg z-20"
-  >
-    Yes! 🌷
-  </button>
+        {/* Buttons Container */}
+        <div className="flex justify-center gap-4 mb-4">
+          
+          {/* YES */}
+          <button 
+            onClick={handleYes}
+            className="bg-pink-400 hover:bg-pink-500 active:bg-pink-600 text-white font-semibold px-8 py-3 rounded-xl transition duration-200 shadow-lg z-20"
+          >
+            Yes! 🌷
+          </button>
 
-  {/* NO (moves away) */}
-  <div className="relative">
-    <button
-      onMouseEnter={moveNoButton}
-      onTouchStart={moveNoButton}
-      onClick={(e) => {
-        e.preventDefault();
-        moveNoButton();
-      }}
-      style={{
-        transform: `translate(${noPosition.x}px, ${noPosition.y}px)`,
-        transition: 'transform 0.3s ease-out'
-      }}
-      className="border-2 border-pink-300 bg-white text-pink-500 font-semibold px-8 py-3 rounded-xl shadow-lg"
-    >
-      No 🙈
-    </button>
-  </div>
+          {/* NO (keeps shrinking forever - never removed) */}
+          <div className="relative">
+            <button
+              onMouseEnter={moveNoButton}
+              onTouchStart={moveNoButton}
+              onClick={(e) => {
+                e.preventDefault();
+                moveNoButton();
+              }}
+              style={{
+                transform: `translate(${noPosition.x}px, ${noPosition.y}px) scale(${noScale})`,
+                transition: 'transform 0.3s ease-out'
+              }}
+              className="border-2 border-pink-300 bg-white text-pink-500 font-semibold px-8 py-3 rounded-xl shadow-lg"
+            >
+              No 🙈
+            </button>
+          </div>
 
-</div>
+        </div>
 
         {/* Hearts */}
         <div className="mt-8 text-3xl">💗 💞 💗</div>
